@@ -124,13 +124,13 @@ async def websocket_endpoint(websocket: WebSocket, pid_id: str):
 
 
 # Import and include routers
-# TODO: Uncomment as routers are created
-# from app.api import projects, pids, components, wizard, export
-# app.include_router(projects.router, prefix="/api/v1/projects", tags=["projects"])
-# app.include_router(pids.router, prefix="/api/v1/pids", tags=["pids"])
-# app.include_router(components.router, prefix="/api/v1/components", tags=["components"])
-# app.include_router(wizard.router, prefix="/api/v1/wizard", tags=["wizard"])
-# app.include_router(export.router, prefix="/api/v1/export", tags=["export"])
+from app.api import projects, pids, components, wizard
+
+app.include_router(projects.router, prefix="/api/v1/projects", tags=["projects"])
+app.include_router(pids.router, prefix="/api/v1/pids", tags=["pids"])
+app.include_router(components.router, prefix="/api/v1/components", tags=["components"])
+app.include_router(wizard.router, prefix="/api/v1/wizard", tags=["wizard"])
+# app.include_router(export.router, prefix="/api/v1/export", tags=["export"])  # TODO: Implement export
 
 
 if __name__ == "__main__":
