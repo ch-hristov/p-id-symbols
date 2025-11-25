@@ -1,0 +1,194 @@
+{
+  "name": "Simple Mixing Process",
+  "description": "A basic mixing process with two feed streams and temperature control",
+  "industry": "Chemical",
+  "standard": "ISA",
+  "components": [
+    {
+      "id": "t-101",
+      "tag": "T-101",
+      "category": "equipment",
+      "component_type": "tank",
+      "position": { "x": 100, "y": 100 },
+      "rotation": 0,
+      "scale": 1,
+      "properties": {
+        "description": "Raw Material Tank",
+        "volume": "10 m³",
+        "diameter": "2 m",
+        "height": "3.5 m",
+        "design_pressure": "Atmospheric",
+        "design_temp": "50 °C",
+        "material": "SS316",
+        "insulation": "None"
+      }
+    },
+    {
+      "id": "t-102",
+      "tag": "T-102",
+      "category": "equipment",
+      "component_type": "tank",
+      "position": { "x": 100, "y": 300 },
+      "rotation": 0,
+      "scale": 1,
+      "properties": {
+        "description": "Additive Tank",
+        "volume": "5 m³",
+        "diameter": "1.5 m",
+        "height": "3 m",
+        "design_pressure": "Atmospheric",
+        "design_temp": "40 °C",
+        "material": "SS316"
+      }
+    },
+    {
+      "id": "p-101",
+      "tag": "P-101A/B",
+      "category": "equipment",
+      "component_type": "pump",
+      "position": { "x": 250, "y": 120 },
+      "rotation": 0,
+      "scale": 1,
+      "properties": {
+        "description": "Feed Pump",
+        "capacity": "20 m³/h",
+        "head": "30 m",
+        "power": "5.5 kW",
+        "npsh_required": "3 m",
+        "material": "SS316",
+        "seal_type": "Mechanical Seal",
+        "driver": "Electric Motor",
+        "spared": true
+      }
+    },
+    {
+      "id": "p-102",
+      "tag": "P-102",
+      "category": "equipment",
+      "component_type": "pump",
+      "position": { "x": 250, "y": 320 },
+      "rotation": 0,
+      "scale": 1,
+      "properties": {
+        "description": "Additive Pump",
+        "capacity": "5 m³/h",
+        "head": "30 m",
+        "power": "2.2 kW",
+        "material": "SS316",
+        "driver": "Electric Motor"
+      }
+    },
+    {
+      "id": "v-101",
+      "tag": "V-101",
+      "category": "equipment",
+      "component_type": "mixer",
+      "position": { "x": 450, "y": 200 },
+      "rotation": 0,
+      "scale": 1,
+      "properties": {
+        "description": "Mixing Vessel",
+        "volume": "15 m³",
+        "diameter": "2.5 m",
+        "height": "4 m",
+        "design_pressure": "3 bar",
+        "design_temp": "80 °C",
+        "material": "SS316",
+        "agitator_type": "Paddle",
+        "agitator_power": "7.5 kW"
+      }
+    },
+    {
+      "id": "t-103",
+      "tag": "T-103",
+      "category": "equipment",
+      "component_type": "tank",
+      "position": { "x": 650, "y": 200 },
+      "rotation": 0,
+      "scale": 1,
+      "properties": {
+        "description": "Product Tank",
+        "volume": "20 m³",
+        "design_pressure": "Atmospheric",
+        "material": "SS316"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "line-101",
+      "from_component_id": "t-101",
+      "to_component_id": "p-101",
+      "line_number": "LINE-101",
+      "line_type": "process",
+      "fluid_service": "Raw Material",
+      "line_size": "2\"",
+      "piping_class": "150#",
+      "material": "SS316",
+      "path": [
+        { "x": 160, "y": 140 },
+        { "x": 250, "y": 140 }
+      ],
+      "properties": {
+        "design_pressure": "10 bar",
+        "design_temp": "50 °C"
+      }
+    },
+    {
+      "id": "line-102",
+      "from_component_id": "t-102",
+      "to_component_id": "p-102",
+      "line_number": "LINE-102",
+      "line_type": "process",
+      "fluid_service": "Additive",
+      "line_size": "1.5\"",
+      "path": [
+        { "x": 160, "y": 340 },
+        { "x": 250, "y": 340 }
+      ]
+    },
+    {
+      "id": "line-103",
+      "from_component_id": "p-101",
+      "to_component_id": "v-101",
+      "line_number": "LINE-103",
+      "line_type": "process",
+      "fluid_service": "Raw Material",
+      "line_size": "2\"",
+      "path": [
+        { "x": 300, "y": 140 },
+        { "x": 375, "y": 140 },
+        { "x": 375, "y": 220 },
+        { "x": 450, "y": 220 }
+      ]
+    },
+    {
+      "id": "line-104",
+      "from_component_id": "p-102",
+      "to_component_id": "v-101",
+      "line_number": "LINE-104",
+      "line_type": "process",
+      "fluid_service": "Additive",
+      "line_size": "1.5\"",
+      "path": [
+        { "x": 300, "y": 340 },
+        { "x": 375, "y": 340 },
+        { "x": 375, "y": 260 },
+        { "x": 450, "y": 260 }
+      ]
+    },
+    {
+      "id": "line-105",
+      "from_component_id": "v-101",
+      "to_component_id": "t-103",
+      "line_number": "LINE-105",
+      "line_type": "process",
+      "fluid_service": "Mixed Product",
+      "line_size": "3\"",
+      "path": [
+        { "x": 510, "y": 240 },
+        { "x": 650, "y": 240 }
+      ]
+    }
+  ]
+}
